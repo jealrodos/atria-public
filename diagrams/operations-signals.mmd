@@ -1,0 +1,15 @@
+flowchart LR
+  accTitle: Server monitoring and notification paths
+  accDescr: Metrics, logs and endpoint checks feed their own tools. Custom health checks, mirror failures and named Watchtower reports feed an authenticated notification relay. Scheduled server, family and gated climate summaries use the same delivery infrastructure. Status adapters also serve portal widgets.
+  Runtime["Host and containers"] --> Beszel["Beszel and agent"]
+  Runtime --> Logs["Container logs through Dozzle"]
+  Endpoints["Service endpoints"] --> Kuma["Uptime Kuma"]
+  Runtime --> Health["Scheduled health transitions"]
+  Storage["Disk and mirror status"] --> Health
+  Health --> Relay["Authenticated notification service"]
+  Updates["Watchtower named update reports"] --> Relay
+  Mirror["Mirror service failure hook"] --> Relay
+  Summaries["Server, family and gated climate summaries"] --> Relay
+  Relay --> Delivery["Authorized Telegram delivery"]
+  Relay --> History[("Private report and deduplication state")]
+  Adapters["Host and tunnel adapters"] --> Portal["Homepage status widgets"]

@@ -1,0 +1,16 @@
+flowchart TB
+  accTitle: Atria server deployment topology
+  accDescr: A single Ubuntu host runs Docker application stacks and native systemd services. System state, external libraries and selected-state mirror storage have separate roles. Remote access uses a Cloudflare tunnel; local clients also have LAN routes.
+  Remote["Remote clients"] --> Edge["Cloudflare edge"]
+  Local["LAN clients"] --> Docker
+  Edge --> Connector
+  subgraph Host["Ubuntu server"]
+    Connector["cloudflared connector"] --> Docker["Docker application stacks"]
+    Docker --> State
+    Docker -. "selected status widgets" .-> Native["Native services and timers"]
+    Native --> State
+    State[("System and application state")]
+  end
+  Docker --> Libraries[("External library storage")]
+  Native -->|"backup job"| Backup[("Selected-state mirror")]
+  Native -->|"reports"| Delivery["Notification delivery"]

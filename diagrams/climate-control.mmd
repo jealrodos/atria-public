@@ -1,0 +1,15 @@
+flowchart TB
+  accTitle: ClimateControl decision boundaries
+  accDescr: Validated sensor observations and schedules produce comfort demands. An arbiter chooses a request. Explicit commissioning separates advice from physical execution.
+  Inputs["Sensor and weather input"] --> Freshness["Validity and freshness checks"]
+  Freshness --> History[("Observation history")]
+  History --> Demands["Comfort and humidity demands"]
+  Schedules["Schedules and explicit user routines"] --> Demands
+  Demands --> Arbiter["Effective demand arbiter"]
+  Arbiter --> Advice["Advisory result"]
+  Arbiter --> Gate["Commissioning and capability boundary"]
+  Gate --> Intent["Persisted command intent"]
+  Intent --> Equipment["Automation API"]
+  Equipment --> Feedback["Confirmed device feedback"]
+  Feedback --> History
+  Demo["Isolated simulated examples"] -. "illustrative decisions only" .-> Advice

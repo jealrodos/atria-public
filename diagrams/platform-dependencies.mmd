@@ -1,0 +1,29 @@
+flowchart TB
+  accTitle: Supporting content and remote-access stacks
+  accDescr: Immich uses PostgreSQL, Valkey and a machine-learning worker. Seafile uses MariaDB, Redis and Caddy. Karakeep uses Meilisearch and a browser capture worker. Guacamole uses PostgreSQL and the guacd protocol bridge. Each stack owns its own state.
+  subgraph Photos["Immich stack"]
+    Immich["Immich server"] --> PhotoDB[("PostgreSQL")]
+    Immich --> Queue["Valkey"]
+    Immich --> ML["Machine-learning worker"]
+    Immich --> Originals[("Photo and video payloads")]
+  end
+  subgraph Files["Seafile stack"]
+    Caddy["Caddy proxy"] --> Seafile["Seafile server"]
+    Seafile --> FileDB[("MariaDB")]
+    Seafile --> Redis["Redis"]
+    Seafile --> Blocks[("Managed file payloads")]
+  end
+  subgraph References["Karakeep stack"]
+    Karakeep["Karakeep"] --> Search["Meilisearch"]
+    Karakeep --> Capture["Browser capture worker"]
+    Karakeep --> Saved[("Saved reference state")]
+  end
+  subgraph Remote["Guacamole stack"]
+    Guac["Guacamole web gateway"] --> RemoteDB[("PostgreSQL")]
+    Guac --> Bridge["guacd protocol bridge"]
+    Bridge --> Target["Configured remote targets"]
+  end
+  %% Invisible links arrange independent stacks vertically; no integration is implied.
+  Photos ~~~ Files
+  Files ~~~ References
+  References ~~~ Remote

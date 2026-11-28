@@ -1,0 +1,14 @@
+flowchart TB
+  accTitle: Persistent state and recovery model
+  accDescr: Application images are replaced independently of durable records. Selected-state mirrors and supported database snapshots provide recovery inputs for an isolated trial.
+  Source["Reviewed source revision"] --> Artifact["Replaceable application artifact"]
+  Artifact --> Service["Running application"]
+  Service <--> Data[("Durable application records")]
+  Config["Private configuration and integration state"] --> Service
+  Config --> Mirror["Selected-state mirror"]
+  Data --> Snapshot["Supported database snapshot or export"]
+  Snapshot --> Trial["Isolated recovery destination"]
+  Mirror --> Trial
+  Artifact --> Trial
+  Trial --> Checks["Integrity, health and read-only behavior"]
+  Checks --> Plan["Planned recovery or cutover"]

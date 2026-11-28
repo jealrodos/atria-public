@@ -1,0 +1,13 @@
+{
+  "service_entries": 31,
+  "groups": {
+    "atria": 5,
+    "automation-finance": 2,
+    "knowledge-files": 5,
+    "playback": 2,
+    "media-automation": 5,
+    "network-access": 4,
+    "operations": 5,
+    "host-tools": 3
+  }
+}

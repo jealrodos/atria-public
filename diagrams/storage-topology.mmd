@@ -1,0 +1,17 @@
+flowchart TB
+  accTitle: Atria storage and mirror coverage
+  accDescr: System storage holds selected configuration, deployment definitions and application state. External storage holds large libraries and synchronized payloads. The mirror copies selected state and verified database snapshots, with photo and managed-file payload exclusions. It does not cover external libraries or provide version history.
+  Apps["Application containers and host services"] --> System[("System and application storage")]
+  Apps --> External[("External library filesystems")]
+  System --> Config["Selected configuration and source"]
+  System --> State["Selected volumes and app state"]
+  System --> Payload["Photo and managed-file payloads"]
+  State --> Snapshot["Consistent snapshots where provided"]
+  Config --> Mirror["Selected-state mirror job"]
+  State --> Mirror
+  Snapshot --> Mirror
+  Mirror --> Backup[("Dedicated mirror filesystem")]
+  Payload -. "excluded" .-> Outside["Outside this mirror's coverage"]
+  External -. "outside source roots" .-> Outside
+  Backup --> Recovery["Isolated recovery checks"]
+  Backup -. "deletions synchronize" .-> Limits["No version history or independent off-site copy established"]

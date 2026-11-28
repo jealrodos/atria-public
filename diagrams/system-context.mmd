@@ -1,0 +1,13 @@
+flowchart TB
+  accTitle: Atria logical system context
+  accDescr: Browsers reach the Atria web collection. The local Windows launcher opens shortcuts. Web services integrate with automation, budgeting and information providers.
+  People["People using home tools"] --> Browser["Browser"]
+  Browser --> Portal["Atria portal and app directory"]
+  Portal -. "navigation" .-> Web["Focused web applications"]
+  Browser --> Web
+  Web --> Automation["Home Assistant"]
+  Web --> Budget["Actual Budget"]
+  Web --> Providers["Environmental and optional import providers"]
+  People --> Launcher["Desktop Launcher on Windows"]
+  Launcher --> Local["Local apps and shortcuts"]
+  Launcher -. "open directory" .-> Portal

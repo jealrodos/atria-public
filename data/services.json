@@ -1,0 +1,84 @@
+{
+  "description": "Public logical service catalog. Entries group stack dependencies or related host units; they are not a live container inventory.",
+  "groups": [
+    {
+      "id": "atria",
+      "label": "Atria interfaces",
+      "services": [
+        {"id": "homepage", "name": "HomePage", "runtime": "container", "components": ["Homepage", "Atria static assets"]},
+        {"id": "familyhub", "name": "FamilyHub", "runtime": "container", "components": ["Web service", "Import worker", "SQLite state"]},
+        {"id": "homedashboard", "name": "HomeDashboard", "runtime": "container", "components": ["Web service", "Climate subpath proxy"]},
+        {"id": "climatecontrol", "name": "ClimateControl", "runtime": "container", "components": ["Web service", "Climate worker", "SQLite state"]},
+        {"id": "beachwatch", "name": "BeachWatch", "runtime": "container", "components": ["Web service", "Environmental collectors", "Process cache"]}
+      ]
+    },
+    {
+      "id": "automation-finance",
+      "label": "Automation and finance",
+      "services": [
+        {"id": "homeassistant", "name": "Home Assistant", "runtime": "container", "components": ["Automation platform", "Persistent configuration and recorder"]},
+        {"id": "actualbudget", "name": "Actual Budget", "runtime": "container", "components": ["Budget server", "Budget state"]}
+      ]
+    },
+    {
+      "id": "knowledge-files",
+      "label": "Knowledge and files",
+      "services": [
+        {"id": "karakeep", "name": "Karakeep", "runtime": "container", "components": ["Application", "Meilisearch", "Browser capture worker"]},
+        {"id": "memos", "name": "Memos", "runtime": "container", "components": ["Notes application"]},
+        {"id": "immich", "name": "Immich", "runtime": "container", "components": ["Server", "PostgreSQL", "Valkey", "Machine-learning worker"]},
+        {"id": "seafile", "name": "Seafile", "runtime": "container", "components": ["File server", "MariaDB", "Redis", "Caddy"]},
+        {"id": "syncthing", "name": "Syncthing", "runtime": "container", "components": ["Synchronization service"]}
+      ]
+    },
+    {
+      "id": "playback",
+      "label": "Media playback",
+      "services": [
+        {"id": "plex", "name": "Plex", "runtime": "container", "components": ["Video library and playback"]},
+        {"id": "navidrome", "name": "Navidrome", "runtime": "container", "components": ["Music library and playback"]}
+      ]
+    },
+    {
+      "id": "media-automation",
+      "label": "Media automation",
+      "services": [
+        {"id": "prowlarr", "name": "Prowlarr", "runtime": "container", "components": ["Indexer coordination"]},
+        {"id": "radarr", "name": "Radarr", "runtime": "container", "components": ["Movie organization"]},
+        {"id": "sonarr", "name": "Sonarr", "runtime": "container", "components": ["Television organization"]},
+        {"id": "lidarr", "name": "Lidarr", "runtime": "container", "components": ["Music organization"]},
+        {"id": "qbittorrent", "name": "qBittorrent", "runtime": "container", "components": ["Download transport"]}
+      ]
+    },
+    {
+      "id": "network-access",
+      "label": "Network and access",
+      "services": [
+        {"id": "cloudflared", "name": "Cloudflare Tunnel", "runtime": "container", "components": ["Outbound tunnel connector"]},
+        {"id": "pihole", "name": "Pi-hole", "runtime": "container", "components": ["DNS filtering"]},
+        {"id": "watchyourlan", "name": "WatchYourLAN", "runtime": "container", "components": ["Device discovery"]},
+        {"id": "guacamole", "name": "Apache Guacamole", "runtime": "container", "components": ["Web gateway", "guacd", "PostgreSQL"]}
+      ]
+    },
+    {
+      "id": "operations",
+      "label": "Operations tools",
+      "services": [
+        {"id": "beszel", "name": "Beszel", "runtime": "container", "components": ["Monitoring server", "Host agent"]},
+        {"id": "uptimekuma", "name": "Uptime Kuma", "runtime": "container", "components": ["Endpoint monitor"]},
+        {"id": "dozzle", "name": "Dozzle", "runtime": "container", "components": ["Log viewer"]},
+        {"id": "portainer", "name": "Portainer", "runtime": "container", "components": ["Stack administration"]},
+        {"id": "watchtower", "name": "Watchtower", "runtime": "container", "components": ["Scheduled updater", "Named reports"]}
+      ]
+    },
+    {
+      "id": "host-tools",
+      "label": "Host tools",
+      "services": [
+        {"id": "status-adapters", "name": "Status adapters", "runtime": "mixed", "components": ["Tariff periods", "Drive health", "Media totals", "Music totals", "Mirror status", "Tunnel metrics container"]},
+        {"id": "state-mirror", "name": "Selected-state mirror", "runtime": "native", "components": ["Mirror job", "Systemd timer", "Database snapshot preflight"]},
+        {"id": "notifications", "name": "Notifications and reports", "runtime": "native", "components": ["Report relay", "Health transitions", "Backup failure hook", "Server digest", "Family summary", "Climate reporting timer"]}
+      ]
+    }
+  ]
+}

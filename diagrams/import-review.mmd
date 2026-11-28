@@ -1,0 +1,19 @@
+sequenceDiagram
+  accTitle: Import and review flow
+  accDescr: An authorized worker reads source material, stores proposed records for review, and applies an operation only after a user confirms it.
+  actor User
+  participant UI as FamilyHub interface
+  participant App as Application service
+  participant Worker as Import worker
+  participant Provider as Authorized provider
+  participant Store as Private application state
+  User->>UI: Authorize optional integration
+  UI->>App: Configure the integration
+  App->>Store: Retain private authorization state
+  Worker->>Provider: Read authorized source material
+  Provider-->>Worker: Import input
+  Worker->>Store: Save proposed records for review
+  User->>UI: Review and confirm an operation
+  UI->>App: Submit the explicit decision
+  App->>Store: Apply approved application changes
+  App-->>UI: Return result and refreshed state

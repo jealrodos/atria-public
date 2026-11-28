@@ -1,0 +1,53 @@
+{
+  "scope": "Eight documented Atria interfaces; catalog counts only",
+  "applications": [
+    {
+      "id": "homepage",
+      "name": "HomePage",
+      "surface": "browser",
+      "implementation": "upstream"
+    },
+    {
+      "id": "familyhub",
+      "name": "FamilyHub",
+      "surface": "browser",
+      "implementation": "custom"
+    },
+    {
+      "id": "homedashboard",
+      "name": "HomeDashboard",
+      "surface": "browser",
+      "implementation": "custom"
+    },
+    {
+      "id": "climatecontrol",
+      "name": "ClimateControl",
+      "surface": "browser",
+      "implementation": "custom"
+    },
+    {
+      "id": "beachwatch",
+      "name": "BeachWatch",
+      "surface": "browser",
+      "implementation": "custom"
+    },
+    {
+      "id": "homeassistant",
+      "name": "HomeAssistant",
+      "surface": "browser",
+      "implementation": "upstream"
+    },
+    {
+      "id": "actualbudget",
+      "name": "ActualBudget",
+      "surface": "browser",
+      "implementation": "upstream"
+    },
+    {
+      "id": "desktoplauncher",
+      "name": "DesktopLauncher",
+      "surface": "windows",
+      "implementation": "custom"
+    }
+  ]
+}

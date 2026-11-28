@@ -1,0 +1,15 @@
+flowchart LR
+  accTitle: Atria branding asset distribution
+  accDescr: Shared source geometry, typography and colors produce distinct application bundles and appropriately framed header, tile and installation assets.
+  Tokens["Shared color and typography tokens"] --> Build["Asset generation and distribution"]
+  Vectors["Canonical rune and application geometry"] --> Build
+  Fonts["Licensed wordmark font"] --> Build
+  Build --> Header["Transparent header marks"]
+  Build --> Tile["Tightly framed transparent tile marks"]
+  Build --> Install["Opaque favicon and installation sets"]
+  Header --> Web["Independent web app bundles"]
+  Tile --> Portal["Homepage service icons"]
+  Install --> Web
+  Build --> Native["Native Windows icon and wordmark"]
+  Install --> Mirror["Optional public static artwork mirror"]
+  Mirror --> Safari["Browser and home-screen icon retrieval"]

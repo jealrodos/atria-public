@@ -1,0 +1,16 @@
+flowchart TB
+  accTitle: Atria network request paths
+  accDescr: Remote requests pass through the Cloudflare edge and outbound tunnel connector. Local clients use separately configured LAN bindings. Origins retain their own access boundaries and reach databases or automation APIs through explicit connections.
+  Remote["Remote browser"] --> Edge["Cloudflare edge"]
+  Edge --> Policy["Selected route Access policy"]
+  Policy --> Tunnel["Outbound tunnel connector"]
+  Tunnel --> Origins["Configured origin services"]
+  LAN["Local browser"] --> Bindings["LAN service bindings"]
+  Bindings --> Origins
+  Origins --> Auth["Application login where configured"]
+  Auth --> UI["Service interface or API"]
+  UI --> Backend["Stack-local database or worker"]
+  UI --> Automation["Home Assistant API"]
+  UI --> Adapters["Host-side status adapters"]
+  Remote -. "non-sensitive artwork request" .-> Art["Dedicated static artwork route"]
+  UI -. "artwork references" .-> Art

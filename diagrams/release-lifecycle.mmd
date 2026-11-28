@@ -1,0 +1,13 @@
+flowchart TB
+  accTitle: Traceable release lifecycle
+  accDescr: Reviewed source proceeds through publication, validation, build and deployment. A private receipt connects the result to a revision and rollback target.
+  Review["Review explicit source files"] --> Commit["Commit and publish revision"]
+  Commit --> Checks["Validation and publication checks"]
+  Checks --> Build["Build image or package assets"]
+  Build --> Deploy["Deploy selected artifact"]
+  Runtime["Private runtime configuration"] --> Deploy
+  Deploy --> Verify["Health and affected behavior"]
+  Verify --> Receipt["Private release receipt"]
+  Receipt --> Observe["Observe service behavior"]
+  Previous["Retained previous release"] -. "rollback target" .-> Deploy
+  Receipt -. "records identity and fallback" .-> Previous

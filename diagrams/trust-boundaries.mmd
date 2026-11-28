@@ -1,0 +1,19 @@
+flowchart TB
+  accTitle: Atria logical trust boundaries
+  accDescr: The ingress and application boundaries are separate from private data and credentials. A public artwork route contains only static branding.
+  Client["Browser or installed web app"] --> Entry["Configured ingress"]
+  Identity["Identity provider for selected routes"] -. "route policy" .-> Entry
+  subgraph Service["Application boundary"]
+    Entry --> UI["Application interface and API"]
+    UI --> Rules["Validation and defined operations"]
+    Rules --> Integrations["Server-side integration adapters"]
+  end
+  subgraph Private["Private runtime state"]
+    Records[("Application records")]
+    Secrets["Credentials and authorization state"]
+  end
+  Rules --> Records
+  Secrets -. "runtime injection" .-> Integrations
+  Integrations --> Upstream["Authenticated upstream APIs"]
+  Client --> Artwork["Separate static artwork route"]
+  Artwork --> Public["Non-sensitive branding assets"]

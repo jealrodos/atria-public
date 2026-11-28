@@ -1,0 +1,15 @@
+flowchart LR
+  accTitle: Media coordination and storage roles
+  accDescr: Prowlarr coordinates indexers for Radarr, Sonarr and Lidarr. These services coordinate downloads through qBittorrent, then organize persistent libraries. Plex and Navidrome present the appropriate libraries. The graph does not identify sources or library contents.
+  Prowlarr["Prowlarr"] --> Radarr["Radarr - movies"]
+  Prowlarr --> Sonarr["Sonarr - television"]
+  Prowlarr --> Lidarr["Lidarr - music"]
+  Radarr --> Downloads["qBittorrent"]
+  Sonarr --> Downloads
+  Lidarr --> Downloads
+  Downloads --> Staging[("Download staging")]
+  Staging --> Organize["Library organization"]
+  Organize --> Video[("Video library")]
+  Organize --> Music[("Music library")]
+  Video --> Plex["Plex"]
+  Music --> Navidrome["Navidrome"]

@@ -1,0 +1,27 @@
+flowchart LR
+  accTitle: Atria application architecture
+  accDescr: Custom services own planning, home status and environmental aggregation. They connect to separate persistence and upstream services.
+  Browser["Browser interfaces"] --> Portal["Homepage and app directory"]
+  Browser --> Family["FamilyHub service"]
+  Browser --> Home["HomeDashboard service"]
+  Browser --> Beach["BeachWatch service"]
+  Browser --> Climate["ClimateControl and worker"]
+  subgraph Custom["Custom application services"]
+    Family
+    Worker["Optional import worker"]
+    Home
+    Beach
+    Climate
+  end
+  Family <--> DB[("Application records")]
+  Worker --> DB
+  Worker --> Mail["Authorized import provider"]
+  Family --> Actual["Actual Budget API"]
+  Home --> HA["Home Assistant API"]
+  Portal --> HA
+  Home --> Status["Status adapters"]
+  Portal --> Status
+  Beach --> Cache["Process cache"]
+  Beach --> Weather["Environmental providers"]
+  Climate --> ClimateDB[("Climate application state")]
+  Climate --> HA

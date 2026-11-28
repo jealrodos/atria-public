@@ -1,0 +1,21 @@
+{
+  "mermaid": "11.12.2",
+  "package_integrity": "sha512-n34QPDPEKmaeCG4WDMGy0OT6PSyxKCfy2pJgShP+Qow2KLrvWjclwbc3yXfSIf4BanqWEhQEpngWwNp/XhZt6w==",
+  "svg_labels": "text",
+  "exports": [
+    "application-architecture",
+    "branding-distribution",
+    "climate-control",
+    "import-review",
+    "media-pipeline",
+    "network-paths",
+    "operations-signals",
+    "platform-dependencies",
+    "release-lifecycle",
+    "server-topology",
+    "state-and-recovery",
+    "storage-topology",
+    "system-context",
+    "trust-boundaries"
+  ]
+}
