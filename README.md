@@ -1,97 +1,69 @@
-<p align="center"><img src="assets/branding/atria-banner.svg" alt="a t r i a — a shared identity for everyday apps" width="100%"></p>
+<p align="center"><img src="assets/branding/atria-banner.svg" alt="Atria — a shared identity for everyday apps" width="100%"></p>
+
+# Atria | Self-hosted infrastructure
+
+**A single-node Linux homelab designed as an integrated, observable and maintainable service platform.**
 
 [![Documentation checks](https://github.com/jealrodos/atria-public/actions/workflows/docs.yml/badge.svg)](https://github.com/jealrodos/atria-public/actions/workflows/docs.yml)
 
-Atria brings everyday home tools together through a shared identity and a small
-set of focused applications. It combines original applications with established
-open-source services: a portal, family planning, a home dashboard, beach
-conditions, climate planning, automation, budgeting and a Windows launcher.
+Atria explores how a modest repurposed laptop can support a broad personal service portfolio without the complexity of a cluster. The project combines container orchestration at the single-host level, native Linux services, controlled remote access, persistent storage, monitoring and recovery workflows. Custom applications and established open-source tools share a consistent identity while retaining their own data and responsibilities.
 
-This repository is the **public project and server architecture guide**. It
-documents the Linux host, Docker stacks, native services, network paths,
-persistent storage, backup coverage and operating model behind the interfaces.
-It also includes application architecture, brand specifications and shareable
-diagrams. Deployment labels are generalized so the guide can be shared.
+This is the public architecture and engineering case study, not a deployment bundle or a live status dashboard. It reflects the documented inventory of 26–28 November 2026.
 
-## Start here
+| Physical host | Compute | Memory | Operating system | Service catalog |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 repurposed laptop | Intel Celeron 1037U · 2 logical CPUs | ~7.1 GiB usable | Ubuntu 26.04 LTS | 31 logical entries · 8 domains |
 
-| Read | What it explains |
-| --- | --- |
-| [Server infrastructure](docs/infrastructure.md) | Host platform, deployment topology and shared dependencies |
-| [Service catalog](docs/service-catalog.md) | Application, media, storage, networking and administration stacks |
-| [Networking and access](docs/networking.md) | LAN traffic, Cloudflare Tunnel, service networks and access boundaries |
-| [Storage and recovery](docs/storage-and-recovery.md) | Data ownership, storage tiers, mirror coverage and recovery limits |
-| [Monitoring and notifications](docs/observability.md) | Metrics, uptime checks, logs, update reports and scheduled jobs |
-| [Architecture](docs/architecture.md) | System context, application boundaries and integrations |
-| [Applications](docs/applications.md) | The eight interfaces, their responsibilities and source availability |
-| [Data flows](docs/data-flows.md) | Status reads, device actions and reviewed imports |
-| [Operations](docs/operations.md) | Release identity, persistent state and recovery |
-| [Design system](docs/design-system.md) | Rune, typography, colors and application icons |
-| [Charts and diagrams](docs/visuals.md) | SVG/PNG downloads and editable Mermaid sources |
-| [Publication policy](docs/publication.md) | How this repository stays suitable for sharing |
+## Platform architecture
 
-## The server at a glance
+[![Server deployment topology](assets/diagrams/server-topology.svg)](assets/diagrams/server-topology.svg)
 
-![Server deployment topology](assets/diagrams/server-topology.svg)
+Docker and Compose manage independent application stacks; systemd services and timers run host-level telemetry, maintenance and reporting. Separate stack networks and persistent state provide logical boundaries, while the physical host remains a shared failure domain. Selected remote access uses an outbound Cloudflare Tunnel; local access has a distinct network and authentication path.
 
-The documented deployment uses a repurposed x86-64 laptop running Ubuntu LTS.
-Docker hosts the application stacks; systemd runs the small host adapters,
-backup jobs and notification services. Local storage separates application
-state, large libraries and a selected-state backup mirror. Cloudflare Tunnel
-provides a remote access path, alongside local network access.
-
-See the [infrastructure guide](docs/infrastructure.md) for the hardware profile,
-service topology and consequences of sharing one host.
-
-## The applications at a glance
-
-![Logical system context](assets/diagrams/system-context.svg)
-
-The portal provides navigation and selected status widgets. Each application
-owns its own behavior and data. Home Assistant remains the automation platform;
-Actual Budget remains the budgeting system. Shared branding connects the
-interfaces while the services keep their own responsibilities.
-
-## The application collection
-
-| Interface | Role | Implementation |
+| Engineering area | Design | Technical reference |
 | --- | --- | --- |
-| **homepage** | Service portal, status widgets and app directory | Upstream Homepage with Atria customization |
-| **familyhub** | Plans, recurring tasks, groceries and reviewed finance workflows | Custom web application |
-| **homedashboard** | Quick home status and explicit device controls | Custom web application |
-| **climatecontrol** | Room comfort, environmental history and climate decisions | Custom web application |
-| **beachwatch** | Weather, tide, wind and water-condition aggregation | Custom web application |
-| **homeassistant** | Automation, devices and energy views | Upstream Home Assistant with themed resources |
-| **actualbudget** | Budgeting and financial records | Upstream Actual Budget with an appearance layer |
-| **desktoplauncher** | Local Windows shortcuts and application launching | Custom native Windows application |
+| Compute & runtime | Linux, Docker/Compose, native Python and systemd | [Infrastructure](docs/infrastructure.md) |
+| Network & identity | Bridge, host and dedicated networks; selected tunnel and edge identity policies | [Networking](docs/networking.md) |
+| Data & persistence | ext4, bind mounts, volumes, SQLite, PostgreSQL, MariaDB and caches | [Storage & recovery](docs/storage-and-recovery.md) |
+| Observability | Beszel, Uptime Kuma, Dozzle, status adapters and Telegram reporting | [Monitoring](docs/observability.md) |
+| Lifecycle | Git revisions, artifact identity, targeted verification and rollback | [Operations](docs/operations.md) |
+| Service portfolio | Upstream stacks, custom web apps and host tools | [Service catalog](docs/service-catalog.md) |
 
-## Project profile
+## Service landscape
 
-![Application profile: seven browser interfaces and one Windows interface; five custom applications and three upstream integrations](assets/charts/application-profile.svg)
+[![Catalog composition across eight service domains](assets/charts/service-landscape.svg)](assets/charts/service-landscape.svg)
 
-These counts describe the eight interfaces listed above. They are catalog
-counts, independent of any live server inventory or household activity.
+The 31 entries count logical services and grouped host tools, **not running containers**. Supporting databases, caches and workers are counted with their owning stacks. The separate application collection contains eight interfaces, five custom and three upstream integrations, including a Windows client outside the server lifecycle.
 
-## Available source
+## Three architectural decisions worth highlighting
 
-- [BeachWatch](https://github.com/jealrodos/beach-dashboard): portable application source and deployment examples.
-- [Desktop Launcher](https://github.com/jealrodos/desktop-launcher): Windows application source and setup.
+- **Right-sized deployment:** one Docker host plus native systemd units instead of a distributed platform. Simplicity and hardware reuse are gained at the cost of a shared failure domain.
+- **Autonomous service boundaries:** dedicated state and application responsibilities; the portal navigates, Home Assistant owns automation, and Actual Budget owns the ledger.
+- **Observable and recoverable by design:** distinguish resource metrics, endpoint health, data freshness, release evidence and backup outcomes. Two application SQLite restore paths are documented as verified; full-platform recovery is not yet demonstrated.
 
-The remaining authored applications and deployment configuration are maintained
-separately. This documentation repository can be read and shared on its own.
-Upstream projects retain their own authorship, software and branding.
+See the [decision records](docs/decisions.md) for rationale and trade-offs, and the [engineering roadmap](docs/roadmap.md) for clearly identified proposals.
 
-## Using the documentation
+## Engineering in practice
 
-Share this repository or link directly to a guide. Every architecture diagram
-has an editable [Mermaid source](diagrams/), a [standalone SVG](assets/diagrams/)
-and a PNG export. Chart data is in [the application catalog](data/applications.json).
-See [rebuilding the visuals](docs/visuals.md#rebuilding-the-visuals) for the tools.
-The [server service catalog](data/services.json) also feeds a separate
-[service landscape chart](assets/charts/service-landscape.svg).
+| Case study | What it demonstrates |
+| --- | --- |
+| [Access and trust boundaries](docs/networking.md) | Different ingress routes, network scope, identity and administrative authority |
+| [State and recovery](docs/storage-and-recovery.md) | Persistent data ownership, application-consistent snapshots and explicit exclusions |
+| [Operational signals](docs/observability.md) | Host and container metrics, endpoint monitoring, log inspection and update reporting |
+| [ClimateControl](docs/architecture.md) | Separate observations, decision arbitration, commissioning gates and automation execution |
+| [FamilyHub](docs/data-flows.md) | Reviewed imports and controlled integration with budgeting rather than unreviewed mutation |
 
-The project was developed with AI-assisted tooling. Documentation summarizes
-the design and its boundaries; it is not an export of a running installation.
+## Explore the project
 
-See [third-party notices](THIRD_PARTY_NOTICES.md) for the included font and
-references to upstream projects.
+- [Portfolio website source](index.html) — static, infrastructure-first overview, service catalog and diagram gallery; see [publishing instructions](docs/portfolio-site.md) to enable GitHub Pages.
+- [System architecture](docs/architecture.md) · [Application collection](docs/applications.md) · [Data flows](docs/data-flows.md)
+- [Design system](docs/design-system.md) · [Charts and diagrams](docs/visuals.md) · [Publication policy](docs/publication.md)
+- Public application source: [BeachWatch](https://github.com/jealrodos/beach-dashboard) and [Desktop Launcher](https://github.com/jealrodos/desktop-launcher). Other authored applications and deployment configuration are maintained separately.
+
+## Scope and limitations
+
+Atria is a personal, single-host platform, not a high-availability deployment. Its selected-state mirror synchronizes deletions, excludes bulk payloads and does not establish versioned off-site recovery. Full router and account-side identity policy, live performance, and every database restore have not been independently established by this public documentation.
+
+The project is AI-assisted: engineering choices, integration and operational responsibilities are represented here alongside the documented implementation. No production addresses, household records, credentials, raw inventory or real screenshots are included. Upstream projects retain their authorship; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+Every detailed diagram retains its [editable Mermaid source](diagrams/) and [SVG/PNG exports](assets/diagrams/). Catalog counts are maintained in [structured data](data/). Run the documented [publication checks](docs/publication.md) before publishing changes.
