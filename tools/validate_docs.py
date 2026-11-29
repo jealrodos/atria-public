@@ -1,6 +1,7 @@
 """Validate public documentation links, visuals, catalog data and publication boundaries."""
 from collections import Counter
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import struct
@@ -9,9 +10,9 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT = {".md", ".mmd", ".json", ".py", ".yml", ".svg", ".txt"}
+TEXT = {".md", ".mmd", ".json", ".py", ".yml", ".svg", ".txt", ".html"}
 ALLOWED = TEXT | {".png", ".ttf"}
-FILES = {".gitignore", ".gitattributes"}
+FILES = {".gitignore", ".gitattributes", ".nojekyll"}
 EXCLUDED = {".git", ".venv", ".cache", "__pycache__"}
 HOSTS = {"github.com", "docs.github.com", "registry.npmjs.org", "gethomepage.dev",
          "home-assistant.io", "www.home-assistant.io", "actualbudget.org", "lucide.dev",
@@ -28,6 +29,27 @@ RULES = {
 
 def files():
     return sorted(p for p in ROOT.rglob("*") if p.is_file() and not (set(p.relative_to(ROOT).parts) & EXCLUDED))
+
+
+class SiteParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+        self.errors = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "iframe", "form", "object", "embed"}:
+            self.errors.append("unexpected active HTML element")
+        for name, value in attrs:
+            if name.startswith("on"):
+                self.errors.append("unexpected HTML event handler")
+            if name in {"src", "href"} and value:
+                self.links.append(value)
+            if name == "id" and value:
+                if value in self.ids:
+                    self.errors.append("duplicate HTML identifier")
+                self.ids.add(value)
 
 
 def main():
@@ -58,6 +80,26 @@ def main():
                     destination = (path.parent / unquote(urlsplit(target).path)).resolve()
                     if not destination.is_relative_to(ROOT.resolve()) or not destination.exists():
                         errors.append(relative + ": missing or escaping local link")
+            if path.suffix == ".html":
+                site = SiteParser()
+                site.feed(text)
+                errors.extend(relative + ": " + error for error in site.errors)
+                for target in site.links:
+                    parts = urlsplit(target)
+                    if parts.scheme:
+                        if parts.scheme != "https" or parts.hostname not in HOSTS:
+                            errors.append(relative + ": unapproved HTML URL")
+                        continue
+                    if parts.netloc:
+                        errors.append(relative + ": unapproved external HTML URL")
+                        continue
+                    if not parts.path:
+                        if parts.fragment and parts.fragment not in site.ids:
+                            errors.append(relative + ": missing HTML anchor")
+                        continue
+                    destination = (path.parent / unquote(parts.path)).resolve()
+                    if not destination.is_relative_to(ROOT.resolve()) or not destination.exists():
+                        errors.append(relative + ": missing or escaping HTML link")
             if path.suffix == ".svg":
                 try:
                     svg = ET.fromstring(text)
