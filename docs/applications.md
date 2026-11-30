@@ -35,6 +35,23 @@ demand from confirmed device operation. Equipment execution requires explicit
 commissioning and appropriate capabilities. Learned estimates depend on valid
 observations; unavailable or unmapped inputs remain visible as unavailable.
 
+Environmental monitoring uses Home Assistant as the authoritative source of
+current measurements and Recorder history. Recent state changes and hourly
+long-term statistics remain distinct. ClimateControl applies optional display
+offsets without overwriting raw measurements, and calculates dew point and
+absolute humidity for room comparisons. Diagnostics separate integration state
+writes from physical sensor reporting; unchanged values do not prove a device
+has disconnected. Readiness indicators distinguish installed monitoring from
+pending equipment and disabled automation.
+
+The initial baseline is passive. Device enclosure revisions are recorded
+individually; exploratory comparisons do not establish calibration error.
+Shared dehumidification is prepared as independent room demands combined with
+hysteresis and operating intervals, pending verified hardware. IR commands
+require learned codes and state reconciliation. The monitoring architecture,
+data quality rules and baseline review are documented in
+[environmental monitoring](environmental-monitoring.md).
+
 BeachWatch presents collected conditions for operator-configured locations.
 Source availability and freshness can vary independently. A process health
 response establishes liveness; it does not establish that every provider returned

@@ -16,7 +16,7 @@ FILES = {".gitignore", ".gitattributes", ".nojekyll"}
 EXCLUDED = {".git", ".venv", ".cache", "__pycache__"}
 HOSTS = {"github.com", "docs.github.com", "registry.npmjs.org", "gethomepage.dev",
          "home-assistant.io", "www.home-assistant.io", "actualbudget.org", "lucide.dev",
-         "matplotlib.org", "www.w3.org", "w3.org", "mermaid.js.org", "creativecommons.org", "purl.org"}
+         "matplotlib.org", "www.w3.org", "w3.org", "mermaid.js.org", "creativecommons.org", "purl.org", "www.npl.co.uk"}
 RULES = {
     "network address": re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])"),
     "personal deployment domain": re.compile(r"\b(?:[a-z0-9-]+\.)+(?:xyz|lan|local)\b", re.I),
