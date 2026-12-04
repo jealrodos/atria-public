@@ -1,5 +1,5 @@
 {
-  "scope": "Eight documented Atria interfaces; catalog counts only",
+  "scope": "Seven documented Atria interfaces; native climate is part of Home Assistant; catalog counts only",
   "applications": [
     {
       "id": "homepage",
@@ -16,12 +16,6 @@
     {
       "id": "homedashboard",
       "name": "HomeDashboard",
-      "surface": "browser",
-      "implementation": "custom"
-    },
-    {
-      "id": "climatecontrol",
-      "name": "ClimateControl",
       "surface": "browser",
       "implementation": "custom"
     },

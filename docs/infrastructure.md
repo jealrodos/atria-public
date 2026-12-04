@@ -5,7 +5,7 @@ services. The web applications are one part of a broader home-server platform
 covering automation, files, photos, media, networking and operations.
 
 This guide is based on the private infrastructure inventory collected on
-26 November 2026 and the documented ClimateControl addition on 28 November 2026.
+26 November 2026, with the native HA climate consolidation updated on 3 December 2026.
 It records the design without publishing the installation's addresses,
 account details, device bindings or live workload measurements.
 
@@ -44,7 +44,7 @@ web interface containers.
 
 | Domain | Main responsibilities |
 | --- | --- |
-| Atria interfaces | Portal, family planning, home controls, climate and beach conditions |
+| Atria interfaces | Portal, family planning, home controls and beach conditions |
 | Automation and finance | Home Assistant and Actual Budget retain their native data models |
 | Knowledge and files | References, notes, photos, managed libraries and synchronization |
 | Media playback | Video and music playback from persistent libraries |
@@ -64,9 +64,8 @@ filesystems holding their state. A host outage affects the services together.
 Separate Compose networks and containers provide service boundaries while
 sharing that physical failure domain.
 
-HomeDashboard and ClimateControl depend on Home Assistant for real device
-state and execution. Their own user interfaces and stored preferences do not
-replace the automation platform. Remote tunnel access additionally depends on
+HomeDashboard depends on Home Assistant for real device state and execution.
+HA also owns native climate monitoring and control. Remote tunnel access additionally depends on
 outbound connectivity and the edge service. LAN access follows a different
 route but still depends on the host and local network services.
 

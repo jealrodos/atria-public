@@ -30,21 +30,21 @@ provide different evidence.
 | Job | Execution pattern | Purpose |
 | --- | --- | --- |
 | Selected-state mirror | Daily systemd timer with persistent scheduling | Synchronize the selected roots and publish status |
-| Snapshot preflight | Runs before the mirror where configured | Produce a consistent climate database snapshot |
 | Health transitions | Frequent scheduled check | Report alert/recovery transitions for containers, disks and backup state |
 | Server digest | Daily scheduled report | Summarize infrastructure, backup and update status |
 | Family summary | Weekly scheduled report | Read upcoming application plans and reminders |
-| Climate reports | Separate reporting timer and delivery gate | Summarize the climate application's observations when enabled |
+| Climate incidents | Native HA persistence, recovery and reminder automations | Send environmental and equipment incidents through the existing relay |
 | Backup failure hook | Mirror service failure trigger | Deliver a failure event without waiting for the next digest |
 | Watchtower cycle | Container's own schedule | Check/update its configured workload set and emit a named report |
 
-Exact schedules, recipients and event history remain private. The climate
-reporting path and live device execution have independent enablement gates;
-their existence in the design does not imply they are enabled.
+Exact schedules, recipients and event history remain private. The old climate
+report timer and database snapshot hook are retired. Native climate incident
+delivery and appliance commissioning have independent gates.
 
 ## Notification delivery
 
-The native notification service accepts authenticated update reports, keeps
+The native notification service accepts authenticated update reports and HA
+climate incidents, suppresses duplicate deliveries, keeps
 private report history and sends authorized Telegram messages. Bot credentials
 and recipients are supplied through private runtime configuration. Scheduled
 delivery is gated separately from preview/dry-run behavior.

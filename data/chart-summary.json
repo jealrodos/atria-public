@@ -1,11 +1,11 @@
 {
-  "interfaces": 8,
+  "interfaces": 7,
   "surface": {
-    "browser": 7,
+    "browser": 6,
     "windows": 1
   },
   "implementation": {
     "upstream": 3,
-    "custom": 5
+    "custom": 4
   }
 }

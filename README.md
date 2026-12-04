@@ -8,11 +8,11 @@
 
 Atria explores how a modest repurposed laptop can support a broad personal service portfolio without the complexity of a cluster. The project combines container orchestration at the single-host level, native Linux services, controlled remote access, persistent storage, monitoring and recovery workflows. Custom applications and established open-source tools share a consistent identity while retaining their own data and responsibilities.
 
-This is the public architecture and engineering case study, not a deployment bundle or a live status dashboard. It reflects the documented inventory of 26–28 November 2026.
+This is the public architecture and engineering case study, not a deployment bundle or a live status dashboard. It reflects the November inventory with the native HA climate consolidation updated on 3 December 2026.
 
 | Physical host | Compute | Memory | Operating system | Service catalog |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 repurposed laptop | Intel Celeron 1037U · 2 logical CPUs | ~7.1 GiB usable | Ubuntu 26.04 LTS | 31 logical entries · 8 domains |
+| 1 repurposed laptop | Intel Celeron 1037U · 2 logical CPUs | ~7.1 GiB usable | Ubuntu 26.04 LTS | 30 logical entries · 8 domains |
 
 ## Platform architecture
 
@@ -33,7 +33,7 @@ Docker and Compose manage independent application stacks; systemd services and t
 
 [![Catalog composition across eight service domains](assets/charts/service-landscape.svg)](assets/charts/service-landscape.svg)
 
-The 31 entries count logical services and grouped host tools, **not running containers**. Supporting databases, caches and workers are counted with their owning stacks. The separate application collection contains eight interfaces, five custom and three upstream integrations, including a Windows client outside the server lifecycle.
+The 30 entries count logical services and grouped host tools, **not running containers**. Supporting databases, caches and workers are counted with their owning stacks. The separate application collection contains seven interfaces, four custom and three upstream integrations, including a Windows client outside the server lifecycle.
 
 ## Three architectural decisions worth highlighting
 
@@ -50,7 +50,7 @@ See the [decision records](docs/decisions.md) for rationale and trade-offs, and 
 | [Access and trust boundaries](docs/networking.md) | Different ingress routes, network scope, identity and administrative authority |
 | [State and recovery](docs/storage-and-recovery.md) | Persistent data ownership, application-consistent snapshots and explicit exclusions |
 | [Operational signals](docs/observability.md) | Host and container metrics, endpoint monitoring, log inspection and update reporting |
-| [ClimateControl](docs/architecture.md) | Separate observations, decision arbitration, commissioning gates and automation execution |
+| [Native HA climate](docs/architecture.md) | One automation authority, persistent deadlines, explicit commissioning, native history and incident recovery |
 | [FamilyHub](docs/data-flows.md) | Reviewed imports and controlled integration with budgeting rather than unreviewed mutation |
 
 ## Explore the project

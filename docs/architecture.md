@@ -44,20 +44,27 @@ Homepage, Home Assistant and Actual Budget remain upstream applications. Atria
 adds configuration, themes, icons and selected frontend resources around them.
 The Windows launcher uses Python/Tk and operating-system integration.
 
-## Climate decision boundaries
+## Native climate authority
 
 ![Climate decision architecture](../assets/diagrams/climate-control.svg)
 
-ClimateControl is a separate application with a worker and its own SQLite state.
-HomeDashboard can expose an entry point and proxy route into that application.
-Its sensor history, schedules and routines belong to the climate service.
+Home Assistant owns climate integration, environmental history, timers, fixed
+schedules and incident automation. Room dashboards and Settings use native HA
+entities, with lightweight frontend cards for dual-axis history and countdowns.
+HomeDashboard calls the same native scripts through a cached, allowlisted
+server-side adapter. The retired ClimateControl backend, worker and database
+remain archived for rollback; none is an active dependency.
 
-The model distinguishes measurements, comfort demands, the selected effective
-request, command intent and confirmed device feedback. A central arbiter resolves
-overlapping demands. Execution passes through a separate commissioning/capability
-boundary; simulated data cannot authorize real commands. Predictions and adaptive
-estimates depend on valid observations. This diagram contains no real room
-configuration or equipment mapping.
+Explicit equipment assignments and commissioning gate automatic execution.
+Bedroom manual starts remain available with a bounded timer and Telegram
+warnings when automatic conditions are unmet. Repeated ON preserves the timer;
+watchdogs reconcile timer expiry and failed OFF requests, while automatic runs
+also respond to missing inputs, temperature and Away mode. The water heater is
+controlled directly and by its existing HA automation, without Atria timing or
+shutdown intervention.
+Relay feedback is distinct from a transmitted IR command, which has no physical
+acknowledgement. Pending hardware stays disabled. No predictive model, adaptive
+preparation or continuous overnight thermostat is part of this architecture.
 
 ## Status adapters
 

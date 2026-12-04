@@ -1,7 +1,7 @@
 {
-  "service_entries": 31,
+  "service_entries": 30,
   "groups": {
-    "atria": 5,
+    "atria": 4,
     "automation-finance": 2,
     "knowledge-files": 5,
     "playback": 2,

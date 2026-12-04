@@ -1,20 +1,21 @@
 # Environmental monitoring
 
-ClimateControl extends the existing Home Assistant connection, navigation and
-Atria design system. It uses Home Assistant states for current values, Recorder
-state history for recent detail, and hourly long-term statistics for older
-periods. It does not create a second archive of live temperature/RH readings.
-The application database retains settings, annotations, decisions and derived
-energy accounting. Detailed retention follows Recorder configuration.
+Home Assistant owns current environmental state, detailed Recorder history and
+native long-term statistics. Native templates calculate room metrics and store
+hourly snapshots of cached values with their source HA timestamps and quality.
+Taking a snapshot does not poll a physical sensor or make an old reading fresh.
+The retired ClimateControl database is archived without importing its history.
 
-Room comparison supports 6-hour, 24-hour, 7-day and 30-day periods. Measured
-temperature/RH remain distinct from calculated dew point and absolute humidity.
-Hourly calculations from paired means are approximate; gaps and unavailable
-values are not interpolated into measurements. CSV export includes raw values,
-display values and resolution. Per-device offsets begin at zero and apply only
-to the display, with corrected RH bounded to 0–100%.
+Room cards show temperature, relative humidity, dew point, absolute humidity,
+measured trends, comfort, battery and freshness. Comparison charts retain room
+colours. Individual dual-axis history offers short and longer periods, with
+shape-preserving curves, distinguishable held/stale readings and unavailable
+gaps. Heater activity uses HA relay feedback; AC activity is explicitly last
+commanded because IR has no physical acknowledgement. Energy analysis stays in
+the existing Energy dashboard.
 
-For temperature T in °C and humidity RH in percent, the Magnus approximation is:
+For temperature T in degrees Celsius and humidity RH in percent, the Magnus
+approximation is:
 
 ```
 gamma = ln(RH/100) + 17.62*T/(243.12+T)
@@ -24,32 +25,39 @@ absolute_humidity_g_m3 = 216.7*vapour_pressure_hPa/(273.15+T)
 ```
 
 [NPL documents the Magnus relation](https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity).
-Ambient dew point can indicate potential condensation risk if surfaces are cold
-enough; it cannot establish actual condensation without surface temperatures.
+Ventilation advice compares valid indoor and outdoor moisture. These are comfort
+indicators; ambient dew point cannot establish actual surface condensation.
+Measured warming/cooling rates and completed heating summaries describe observed
+change, without establishing appliance efficiency or causality.
 
-Diagnostics distinguish the physical measurement, device report, integration
-state write, HA update and recorded state change. A timestamp is labelled only
-with the event actually observed. Physical reporting intervals and cloud
-communication times remain unknown when the integration does not expose them.
-Last known values retain a data-quality flag through service restarts. Freshness
-limits are configurable, and unchanged values alone do not confirm disconnection.
+Freshness distinguishes integration reports from physical measurement time.
+Where Tuya does not expose a physical timestamp, it remains unknown. Unchanged
+values do not prove disconnection. Heating uses a stricter freshness gate than
+monitoring; battery reports have a separate cadence. Detailed Recorder retention
+is bounded, while native long-term statistics remain available.
 
-Hardware readiness distinguishes operational monitoring, awaiting integration,
-manual controls, pending hardware and disabled automation. Individual enclosure
-revisions and preliminary comparisons are documented privately. Improved airflow
-in one device does not establish another device's revision or calibration.
+Bedroom manual controls and fixed schedules use native scripts, timers and
+persistent deadlines. Manual activation remains available and warns through
+Telegram when automatic conditions are unmet. Its timer still expires, and
+repeated ON preserves that deadline. Automatic runs retain commissioning,
+freshness, temperature and Away checks. Explicit relay/type/room approval
+prevents reassignment from inheriting an old schedule. Failed OFF retains intent
+and retries. Missed schedule starts do not catch up; returning Home starts nothing.
 
-Collect at least seven days in permanent locations before reviewing overnight
-temperature decline, humidity peaks/recovery, cross-room moisture movement and
-equipment energy correlation. Manual annotations provide context; humidity rises
-are candidate events, not confirmed showers. Smart-plug consumption does not
-establish an air conditioner's operating mode.
+The water heater stays under its existing HA automation and direct native relay
+commands. Atria does not adopt its runs, impose a timer or issue automatic OFF.
+Its prior ownership/deadline helpers are retained only for compatibility.
 
-Future IR controls require learned commands and feedback reconciliation. A shared
-dehumidifier combines independent room demand so one dry room cannot stop drying
-for another. Hysteresis, minimum run/rest intervals, overrides and verified
-equipment capabilities must be commissioned before execution. Portable heating
-remains advisory; independent equipment protections are still required.
+The existing bedroom equipment has owner approval for its fixed schedules.
+Future bathroom heating and shared dehumidification remain uncommissioned and
+disabled. Prepared drying logic requires valid readings from both bathrooms,
+hysteresis and bounded run/rest intervals. Software does not establish physical
+heater suitability or device-local protection.
 
-This public document deliberately omits household readings, family identifiers,
-private entity mappings, device identifiers, internal addresses and credentials.
+Native incident automations use the existing authenticated notification relay
+with persistence, duplicate suppression, reminders and recovery. No separate
+collector, climate database, scheduled climate report or predictive/adaptive
+controller remains active.
+
+This public document omits household readings, names, schedules, thresholds,
+entity mappings, internal addresses and credentials.

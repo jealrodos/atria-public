@@ -27,7 +27,6 @@ an ingress or network boundary requires that boundary to be maintained.
 | Shared ingress network | Tunnel connector and selected origins | Selected services can be reached through the tunnel without universal host-port publication |
 | Host networking | Home Assistant, Plex, Pi-hole, WatchYourLAN and the Beszel agent | These services share the host network namespace rather than receiving an isolated bridge endpoint |
 | Internal backend network | Guacamole database/protocol stack | Backend connectivity is separated from ordinary ingress connectivity |
-| Dedicated application network | HomeDashboard-to-ClimateControl route | The dashboard proxies the climate subpath to a separate application |
 | Host service endpoints | Telemetry adapters, report relay and mirror status | Container consumers reach a host-side integration with explicitly configured bindings |
 
 A bridge network by itself is not a complete isolation policy. Authorization,
@@ -40,9 +39,11 @@ Portal links, public browser routes, Docker service discovery and host bindings
 are separate layers of naming. Changing a portal link does not update a DNS
 record, tunnel route, identity application or an upstream callback.
 
-HomeDashboard proxies ClimateControl under a subpath while ClimateControl
-keeps its own service and state. Seafile's Caddy proxy serves that stack;
-it is not the sole ingress controller for the whole server.
+HomeDashboard reaches HA through its server-side native adapter. Climate links
+open the native HA view directly; remote HomeDashboard controls use the same
+HA scripts. The owner selected public native-HA navigation with its existing
+authentication and edge policies. Seafile's Caddy proxy
+serves that stack; it is not the sole ingress controller for the whole server.
 
 ## Authentication boundaries
 

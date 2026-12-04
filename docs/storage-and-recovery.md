@@ -24,8 +24,8 @@ without publishing those installation details.
 | Application or stack | State that must survive a redeployment |
 | --- | --- |
 | FamilyHub | SQLite records, reviewed document state and signing/integration material |
-| ClimateControl | Its own SQLite observations, routines, schedules and application settings |
-| Home Assistant | Configuration, integration state, credentials and recorder data |
+| Home Assistant | Configuration, integration state, credentials, climate helpers/deadlines and Recorder data |
+| Retired ClimateControl archive | Original database, source and configuration retained for rollback; never imported into Recorder |
 | Actual Budget | Server and budget state |
 | Immich | PostgreSQL metadata, photo/video files and related application state |
 | Seafile | Managed library blocks/configuration plus separate MariaDB metadata |
@@ -49,8 +49,8 @@ is backed up.
 | Selected host configuration, source and deployment definitions | Included | Credentials remain private even when covered by a private backup |
 | Selected Docker volumes and application-state roots | Included | Copying a live database directory alone does not establish consistency |
 | FamilyHub SQLite | Online snapshot and isolated restore verified | Application health/bootstrap checked with the required private keys preserved |
-| ClimateControl SQLite | Online snapshot preflight and isolated restore verified | Independent state, with integrity and application checks |
-| Home Assistant configuration/state | Included | Recorder files need their own consistency/recovery assessment |
+| Retired ClimateControl SQLite | Verified consistent migration snapshots retained | Historical isolated application restore was verified; no active snapshot hook remains |
+| Home Assistant configuration/state | Included, with a consistent migration Recorder snapshot and integrity check | Integrity is verified; a whole-platform restore is not established |
 | Other live PostgreSQL, MariaDB and application databases | Files within selected roots are mirrored | Equivalent consistent exports and isolated restores have not been established for every service |
 | Seafile shared payload tree | Excluded, including configuration inside that shared tree | Separate database/deployment files are covered; library recovery is incomplete from this mirror alone |
 | Immich photo/video payload tree | Excluded | Covered metadata cannot reconstruct missing original files |

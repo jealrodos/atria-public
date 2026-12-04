@@ -15,7 +15,7 @@ Mermaid renderer.
 | System context | [SVG](../assets/diagrams/system-context.svg) | [PNG](../assets/diagrams/system-context.png) | [Mermaid](../diagrams/system-context.mmd) |
 | Application architecture | [SVG](../assets/diagrams/application-architecture.svg) | [PNG](../assets/diagrams/application-architecture.png) | [Mermaid](../diagrams/application-architecture.mmd) |
 | Trust boundaries | [SVG](../assets/diagrams/trust-boundaries.svg) | [PNG](../assets/diagrams/trust-boundaries.png) | [Mermaid](../diagrams/trust-boundaries.mmd) |
-| Climate decisions | [SVG](../assets/diagrams/climate-control.svg) | [PNG](../assets/diagrams/climate-control.png) | [Mermaid](../diagrams/climate-control.mmd) |
+| Native HA climate | [SVG](../assets/diagrams/climate-control.svg) | [PNG](../assets/diagrams/climate-control.png) | [Mermaid](../diagrams/climate-control.mmd) |
 | Import and review | [SVG](../assets/diagrams/import-review.svg) | [PNG](../assets/diagrams/import-review.png) | [Mermaid](../diagrams/import-review.mmd) |
 | Release lifecycle | [SVG](../assets/diagrams/release-lifecycle.svg) | [PNG](../assets/diagrams/release-lifecycle.png) | [Mermaid](../diagrams/release-lifecycle.mmd) |
 | State and recovery | [SVG](../assets/diagrams/state-and-recovery.svg) | [PNG](../assets/diagrams/state-and-recovery.png) | [Mermaid](../diagrams/state-and-recovery.mmd) |
@@ -58,7 +58,7 @@ so the source can also be pasted into a Markdown `mermaid` fence.
 ## Chart data
 
 The application chart's two panels count delivery surfaces and implementation ownership for the
-eight catalog entries. They are generated from explicit categorical data, with
+seven catalog entries. They are generated from explicit categorical data, with
 no measurements from a running server.
 
 Add or remove a catalog entry before regenerating the chart. Keep the

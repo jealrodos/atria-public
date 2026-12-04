@@ -5,23 +5,22 @@ flowchart LR
   Browser --> Family["FamilyHub service"]
   Browser --> Home["HomeDashboard service"]
   Browser --> Beach["BeachWatch service"]
-  Browser --> Climate["ClimateControl and worker"]
+  Browser --> HA["Home Assistant native dashboards and API"]
   subgraph Custom["Custom application services"]
     Family
     Worker["Optional import worker"]
     Home
     Beach
-    Climate
   end
   Family <--> DB[("Application records")]
   Worker --> DB
   Worker --> Mail["Authorized import provider"]
   Family --> Actual["Actual Budget API"]
-  Home --> HA["Home Assistant API"]
+  Home --> HA
   Portal --> HA
   Home --> Status["Status adapters"]
   Portal --> Status
   Beach --> Cache["Process cache"]
   Beach --> Weather["Environmental providers"]
-  Climate --> ClimateDB[("Climate application state")]
-  Climate --> HA
+  HA --> Recorder[("Native Recorder and statistics")]
+  HA --> Climate["Native climate timers, schedules and monitoring"]

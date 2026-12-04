@@ -53,7 +53,7 @@ every series the same brand accent.
 | HomePage | Existing custom rune |
 | FamilyHub | Its own house-and-dot geometry in Atria colors |
 | HomeDashboard | Dashboard layout outline |
-| ClimateControl | Dedicated climate mark |
+| Native Climate entry | Climate mark linking to Home Assistant climate views |
 | BeachWatch | Waves outline |
 | HomeAssistant | House outline with a circuit insert |
 | DesktopLauncher | Existing custom rune |

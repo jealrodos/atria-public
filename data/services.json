@@ -7,8 +7,7 @@
       "services": [
         {"id": "homepage", "name": "HomePage", "runtime": "container", "components": ["Homepage", "Atria static assets"]},
         {"id": "familyhub", "name": "FamilyHub", "runtime": "container", "components": ["Web service", "Import worker", "SQLite state"]},
-        {"id": "homedashboard", "name": "HomeDashboard", "runtime": "container", "components": ["Web service", "Climate subpath proxy"]},
-        {"id": "climatecontrol", "name": "ClimateControl", "runtime": "container", "components": ["Web service", "Climate worker", "SQLite state"]},
+        {"id": "homedashboard", "name": "HomeDashboard", "runtime": "container", "components": ["Web service", "Cached native HA adapter"]},
         {"id": "beachwatch", "name": "BeachWatch", "runtime": "container", "components": ["Web service", "Environmental collectors", "Process cache"]}
       ]
     },
@@ -16,7 +15,7 @@
       "id": "automation-finance",
       "label": "Automation and finance",
       "services": [
-        {"id": "homeassistant", "name": "Home Assistant", "runtime": "container", "components": ["Automation platform", "Persistent configuration and recorder"]},
+        {"id": "homeassistant", "name": "Home Assistant", "runtime": "container", "components": ["Automation platform", "Native climate controls and monitoring", "Persistent configuration and Recorder"]},
         {"id": "actualbudget", "name": "Actual Budget", "runtime": "container", "components": ["Budget server", "Budget state"]}
       ]
     },
@@ -76,8 +75,8 @@
       "label": "Host tools",
       "services": [
         {"id": "status-adapters", "name": "Status adapters", "runtime": "mixed", "components": ["Tariff periods", "Drive health", "Media totals", "Music totals", "Mirror status", "Tunnel metrics container"]},
-        {"id": "state-mirror", "name": "Selected-state mirror", "runtime": "native", "components": ["Mirror job", "Systemd timer", "Database snapshot preflight"]},
-        {"id": "notifications", "name": "Notifications and reports", "runtime": "native", "components": ["Report relay", "Health transitions", "Backup failure hook", "Server digest", "Family summary", "Climate reporting timer"]}
+        {"id": "state-mirror", "name": "Selected-state mirror", "runtime": "native", "components": ["Mirror job", "Systemd timer", "Status output"]},
+        {"id": "notifications", "name": "Notifications and reports", "runtime": "native", "components": ["Authenticated report and HA incident relay", "Health transitions", "Backup failure hook", "Server digest", "Family summary"]}
       ]
     }
   ]

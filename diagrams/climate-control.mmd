@@ -1,15 +1,21 @@
 flowchart TB
-  accTitle: ClimateControl decision boundaries
-  accDescr: Validated sensor observations and schedules produce comfort demands. An arbiter chooses a request. Explicit commissioning separates advice from physical execution.
-  Inputs["Sensor and weather input"] --> Freshness["Validity and freshness checks"]
-  Freshness --> History[("Observation history")]
-  History --> Demands["Comfort and humidity demands"]
-  Schedules["Schedules and explicit user routines"] --> Demands
-  Demands --> Arbiter["Effective demand arbiter"]
-  Arbiter --> Advice["Advisory result"]
-  Arbiter --> Gate["Commissioning and capability boundary"]
-  Gate --> Intent["Persisted command intent"]
-  Intent --> Equipment["Automation API"]
-  Equipment --> Feedback["Confirmed device feedback"]
+  accTitle: Native Home Assistant climate authority
+  accDescr: Home Assistant owns environmental state, Recorder history, fixed schedules and persistent appliance deadlines. Explicit commissioning and independent watchdogs gate commands. HomeDashboard uses an allowlisted server-side adapter and the existing notification relay delivers incidents and recoveries.
+  Inputs["HA sensor and weather integrations"] --> Freshness["Validity and report freshness"]
+  Freshness --> Metrics["Native room metrics and hourly snapshots"]
+  Metrics --> History[("HA Recorder and native statistics")]
+  History --> Views["Native room dashboards and history"]
+  Manual["Bedroom manual controls and HomeDashboard adapter"] --> Ownership["HA scripts, timers and persistent deadlines"]
+  Manual --> Water["Water heater direct relay and existing HA automation"]
+  Gate["Automatic assignment and commissioning"]
+  Schedules["Fixed HA schedules and household mode"] --> Gate
+  Freshness --> Gate
+  Gate --> Ownership
+  Watchdog["Timer expiry, automatic cutoffs and OFF retries"] --> Ownership
+  Ownership --> Equipment["Native relay and climate services"]
+  Equipment --> Feedback["Relay feedback or labelled IR command state"]
   Feedback --> History
-  Demo["Isolated simulated examples"] -. "illustrative decisions only" .-> Advice
+  Feedback --> Watchdog
+  Feedback --> Incidents
+  Watchdog --> Incidents["HA incident and recovery automations"]
+  Incidents --> Relay["Existing authenticated notification relay"]
